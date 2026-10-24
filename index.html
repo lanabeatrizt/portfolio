@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>.lana//beatrix</title>
+    <style>
+        /* Paleta Estritamente Azul / Ciano */
+        :root {
+            --blue-glow: #0ea5e9;
+            --blue-light: #7dd3fc;
+            --blue-cyan: #22d3ee;
+            --blue-dark: #0284c7;
+            --bg-color: #020617; /* Azul quase preto */
+            --window-bg: rgba(15, 23, 42, 0.75); /* Fundo da janela com transparência */
+            --window-title-bg: rgba(2, 6, 23, 0.9);
+            --border-color: rgba(14, 165, 233, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            /* Grid Pattern Azul Fraco */
+            background-image: 
+                linear-gradient(rgba(14, 165, 233, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(14, 165, 233, 0.1) 1px, transparent 1px);
+            background-size: 40px 40px;
+            color: var(--blue-light);
+            font-family: 'Consolas', 'Courier New', Courier, monospace;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Layout CSS Grid */
+        #desktop {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 20px;
+            width: 95vw;
+            height: 90vh;
+            max-width: 1400px;
+        }
+
+        /* Estilo Glassmorphism para Janelas */
+        .window {
+            background-color: var(--window-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 20px rgba(14, 165, 233, 0.15);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .title-bar {
+            background-color: var(--window-title-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+            color: var(--blue-light);
+            user-select: none;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        /* Botões estilo macOS, mas em tons de azul */
+        .window-controls {
+            display: flex;
+            gap: 8px;
+            margin-right: 15px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            box-shadow: 0 0 5px rgba(0,0,0,0.5);
+        }
+        .dot.close { background-color: #0284c7; }
+        .dot.min { background-color: #0ea5e9; }
+        .dot.max { background-color: #38bdf8; }
+
+        .window-content {
+            padding: 15px;
+            overflow-y: auto;
+            flex-grow: 1;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* Scrollbar Personalizada Azul */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--blue-dark); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--blue-glow); }
+
+        /* Posições no Grid */
+        #window-terminal { grid-column: 1; grid-row: 1 / span 2; }
+        #window-cat { grid-column: 2; grid-row: 1; }
+        #window-sysmon { grid-column: 2; grid-row: 2; }
+
+        /* --- TERMINAL --- */
+        .user { color: var(--blue-cyan); font-weight: bold; text-shadow: 0 0 5px var(--blue-cyan); }
+        .host { color: var(--blue-light); font-weight: bold; }
+        .colon, .hash { color: #fff; }
+        .dir { color: var(--blue-dark); font-weight: bold; margin-right: 5px;}
+        
+        .output { 
+            color: #e0f2fe; 
+            margin-top: 5px; 
+            margin-bottom: 15px; 
+            padding-left: 10px; 
+            border-left: 2px solid var(--blue-dark); 
+        }
+        
+        .output a { 
+            color: var(--blue-cyan); 
+            text-decoration: none; 
+            font-weight: bold; 
+            text-shadow: 0 0 5px rgba(34, 211, 238, 0.5);
+        }
+        .output a:hover { text-decoration: underline; color: #fff; }
+        
+        .cursor {
+            display: inline-block; width: 10px; height: 1.2em;
+            background-color: var(--blue-cyan); vertical-align: middle;
+            animation: blink 1s step-end infinite;
+            box-shadow: 0 0 8px var(--blue-cyan);
+        }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+        .line { display: flex; flex-wrap: wrap; margin-bottom: 5px; }
+
+        /* --- WIDGET DO GATO --- */
+        #cat-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+        }
+        pre#cat-container {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 26px;
+            line-height: 1.2;
+            color: var(--blue-cyan);
+            text-shadow: 0 0 10px rgba(34, 211, 238, 0.8);
+            margin: 0;
+        }
+        .eyes { animation: cat-blink 4s infinite; display: inline-block; }
+        @keyframes cat-blink {
+            0%, 90%, 100% { transform: scaleY(1); }
+            95% { transform: scaleY(0.1); }
+        }
+
+        /* --- SYSTEM MONITOR --- */
+        .sys-module { margin-bottom: 25px; }
+        .sys-label { 
+            display: flex; justify-content: space-between; 
+            margin-bottom: 8px; color: var(--blue-light); 
+            font-weight: bold; letter-spacing: 1px;
+        }
+        .bar-bg { 
+            background: rgba(0,0,0,0.5); height: 14px; 
+            border-radius: 7px; overflow: hidden; border: 1px solid var(--blue-dark);
+        }
+        .bar-fill { 
+            height: 100%; width: 0%; 
+            transition: width 0.5s ease-out; 
+            background: linear-gradient(90deg, var(--blue-dark), var(--blue-cyan));
+            box-shadow: 0 0 10px var(--blue-cyan);
+        }
+        
+        #clock {
+            font-size: 3rem;
+            text-align: center;
+            margin-top: 15px;
+            color: #fff;
+            text-shadow: 0 0 15px var(--blue-cyan);
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        /* Responsividade */
+        @media (max-width: 900px) {
+            #desktop {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto 250px 250px;
+                height: 100vh; width: 100vw;
+                padding: 10px; gap: 15px; overflow-y: auto;
+            }
+            body { overflow-y: auto; }
+            #window-terminal { grid-column: 1; grid-row: 1; min-height: 50vh; }
+            #window-cat { grid-column: 1; grid-row: 2; }
+            #window-sysmon { grid-column: 1; grid-row: 3; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="desktop">
+        
+        <!-- JANELA 1: Terminal -->
+        <div class="window" id="window-terminal">
+            <div class="title-bar">
+                <div class="window-controls">
+                    <div class="dot close"></div>
+                    <div class="dot min"></div>
+                    <div class="dot max"></div>
+                </div>
+                <span>terminal:</span>
+            </div>
+            <div class="window-content" id="terminal-content">
+                <!-- Preenchido via JS -->
+            </div>
+        </div>
+
+        <!-- JANELA 2: Feline Monitor -->
+        <div class="window" id="window-cat">
+            <div class="title-bar">
+                <div class="window-controls">
+                    <div class="dot close"></div>
+                    <div class="dot min"></div>
+                    <div class="dot max"></div>
+                </div>
+                <span>kittycat_monitor.sh</span>
+            </div>
+            <div class="window-content" id="cat-wrapper">
+<pre id="cat-container">
+ /\_/\  
+( <span class="eyes">o.o</span> ) 
+ > ^ <
+</pre>
+            </div>
+        </div>
+
+        <!-- JANELA 3: System Monitor -->
+        <div class="window" id="window-sysmon">
+            <div class="title-bar">
+                <div class="window-controls">
+                    <div class="dot close"></div>
+                    <div class="dot min"></div>
+                    <div class="dot max"></div>
+                </div>
+                <span>sys_mon.sh</span>
+            </div>
+            <div class="window-content">
+                <div class="sys-module">
+                    <div class="sys-label"><span>CPU_USAGE</span> <span id="cpu-val">0%</span></div>
+                    <div class="bar-bg"><div class="bar-fill" id="cpu-bar"></div></div>
+                </div>
+                <div class="sys-module">
+                    <div class="sys-label"><span>RAM_ALLOC</span> <span id="ram-val">0%</span></div>
+                    <div class="bar-bg"><div class="bar-fill" id="ram-bar"></div></div>
+                </div>
+                <div id="clock">00:00:00</div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // --- LÓGICA DO TERMINAL ---
+        const terminalData = [
+            { type: 'command', text: 'whoami' },
+            { type: 'output', text: 'Lana Beatriz' },
+            { type: 'command', text: 'cat about_me.txt' },
+            { type: 'output', text: 'Estudante de Análise e Desenvolvimento de Sistemas na Fatec São José do Rio Preto' },
+            { type: 'command', text: 'cat work.txt' },
+            { type: 'output', text: 'Cofundadora do Spirit Fanfics e Histórias' },
+            { type: 'command', text: 'cat interesses.txt' },
+            { type: 'output', text: 'Cyber-segurança, infraestrutura e sistemas operacionais' },
+            { type: 'command', text: 'ls -l contacts/' },
+            { type: 'output', text: 'total 3\nlrwxrwxrwx 1 root root 30 Oct 24 03:37 email -> <a href="mailto:lana dot beatriz at gmail dot com">lana dot beatriz at gmail dot com</a>\nlrwxrwxrwx 1 root root 40 Oct 24 03:37 github -> <a href="https://github.com/lanabeatrizt" target="_blank">github.com/lanabeatrizt</a>\nlrwxrwxrwx 1 root root 42 Oct 24 03:37 linkedin -> <a href="https://www.linkedin.com/in/lana-beatriz-thom%C3%A9-4139a4355/" target="_blank">linkedin.com/in/lana-beatriz-thomé</a>\nlrwxrwxrwx 1 root root 45 Oct 24 03:37 spiritfanfics -> <a href="https://www.spiritfanfiction.com/" target="_blank">spiritfanfiction.com</a>' },
+            { type: 'command', text: '' } // Aguardando
+        ];
+
+        const terminalContent = document.getElementById('terminal-content');
+        
+        const promptHTML = `
+            <span class="user">lana</span><span class="host">@kali</span><span class="colon">:</span><span class="dir">~</span><span class="hash">#</span>&nbsp;
+        `;
+
+        async function typeText(text, element, speed = 40) {
+            for (let i = 0; i < text.length; i++) {
+                element.innerHTML += text.charAt(i);
+                terminalContent.scrollTop = terminalContent.scrollHeight;
+                const randomSpeed = speed + (Math.random() * 40 - 20);
+                await new Promise(resolve => setTimeout(resolve, randomSpeed));
+            }
+        }
+
+        async function initTerminal() {
+            await new Promise(resolve => setTimeout(resolve, 800));
+
+            for (let i = 0; i < terminalData.length; i++) {
+                const item = terminalData[i];
+
+                if (item.type === 'command') {
+                    const line = document.createElement('div');
+                    line.className = 'line';
+                    line.innerHTML = promptHTML;
+                    
+                    const commandSpan = document.createElement('span');
+                    line.appendChild(commandSpan);
+                    
+                    const tempCursor = document.createElement('span');
+                    tempCursor.className = 'cursor';
+                    
+                    if (item.text !== '') {
+                        line.appendChild(tempCursor);
+                    }
+                    
+                    terminalContent.appendChild(line);
+
+                    if (item.text.length > 0) {
+                        await typeText(item.text, commandSpan);
+                        await new Promise(resolve => setTimeout(resolve, 300));
+                        line.removeChild(tempCursor);
+                    } else {
+                        const finalCursor = document.createElement('span');
+                        finalCursor.className = 'cursor';
+                        line.appendChild(finalCursor);
+                    }
+
+                } else if (item.type === 'output') {
+                    const outputLine = document.createElement('div');
+                    outputLine.className = 'output';
+                    outputLine.innerHTML = item.text.replace(/\n/g, '<br>');
+                    terminalContent.appendChild(outputLine);
+                    
+                    terminalContent.scrollTop = terminalContent.scrollHeight;
+                    await new Promise(resolve => setTimeout(resolve, 600));
+                }
+            }
+        }
+
+        // --- LÓGICA DO SYSTEM MONITOR ---
+        function updateSysMon() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('pt-BR', { hour12: false });
+            document.getElementById('clock').innerText = timeString;
+
+            if (now.getSeconds() % 2 === 0) {
+                const cpuValue = Math.floor(Math.random() * 50) + 10; 
+                const ramValue = Math.floor(Math.random() * 30) + 40; 
+
+                document.getElementById('cpu-bar').style.width = cpuValue + '%';
+                document.getElementById('cpu-val').innerText = cpuValue + '%';
+
+                document.getElementById('ram-bar').style.width = ramValue + '%';
+                document.getElementById('ram-val').innerText = ramValue + '%';
+            }
+        }
+
+        window.onload = () => {
+            initTerminal();
+            setInterval(updateSysMon, 1000);
+            updateSysMon();
+        };
+    </script>
+</body>
+</html>
