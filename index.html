@@ -5,16 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>.lana//beatrix</title>
     <style>
-        /* Paleta Estritamente Azul / Ciano */
+        /* Paleta Estritamente Verde Neon / HUD */
         :root {
-            --blue-glow: #0ea5e9;
-            --blue-light: #7dd3fc;
-            --blue-cyan: #22d3ee;
-            --blue-dark: #0284c7;
-            --bg-color: #020617; /* Azul quase preto */
-            --window-bg: rgba(15, 23, 42, 0.75); /* Fundo da janela com transparência */
-            --window-title-bg: rgba(2, 6, 23, 0.9);
-            --border-color: rgba(14, 165, 233, 0.4);
+            --green-glow: #22c55e;
+            --green-light: #86efac;
+            --green-neon: #4ade80;
+            --green-dark: #15803d;
+            --bg-color: #020b05; /* Verde quase preto */
+            --window-bg: rgba(5, 22, 12, 0.78); /* Fundo da janela com transparência */
+            --window-title-bg: rgba(2, 12, 6, 0.92);
+            --border-color: rgba(34, 197, 94, 0.4);
         }
 
         * {
@@ -25,12 +25,12 @@
 
         body {
             background-color: var(--bg-color);
-            /* Grid Pattern Azul Fraco */
+            /* Grid Pattern Verde Fraco */
             background-image: 
-                linear-gradient(rgba(14, 165, 233, 0.1) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(14, 165, 233, 0.1) 1px, transparent 1px);
+                linear-gradient(rgba(34, 197, 94, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(34, 197, 94, 0.1) 1px, transparent 1px);
             background-size: 40px 40px;
-            color: var(--blue-light);
+            color: var(--green-light);
             font-family: 'Consolas', 'Courier New', Courier, monospace;
             height: 100vh;
             display: flex;
@@ -58,7 +58,7 @@
             display: flex;
             flex-direction: column;
             overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 20px rgba(14, 165, 233, 0.15);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 20px rgba(34, 197, 94, 0.15);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
         }
@@ -70,12 +70,12 @@
             display: flex;
             align-items: center;
             font-size: 14px;
-            color: var(--blue-light);
+            color: var(--green-light);
             user-select: none;
             box-shadow: 0 2px 10px rgba(0,0,0,0.5);
         }
 
-        /* Botões estilo macOS, mas em tons de azul */
+        /* Botões estilo macOS, mas em tons de verde */
         .window-controls {
             display: flex;
             gap: 8px;
@@ -88,9 +88,9 @@
             border-radius: 50%;
             box-shadow: 0 0 5px rgba(0,0,0,0.5);
         }
-        .dot.close { background-color: #0284c7; }
-        .dot.min { background-color: #0ea5e9; }
-        .dot.max { background-color: #38bdf8; }
+        .dot.close { background-color: #15803d; }
+        .dot.min { background-color: #22c55e; }
+        .dot.max { background-color: #4ade80; }
 
         .window-content {
             padding: 15px;
@@ -100,85 +100,81 @@
             line-height: 1.6;
         }
 
-        /* Scrollbar Personalizada Azul */
+        /* Scrollbar Personalizada Verde */
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: var(--blue-dark); border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: var(--blue-glow); }
+        ::-webkit-scrollbar-thumb { background: var(--green-dark); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--green-glow); }
 
         /* Posições no Grid */
         #window-terminal { grid-column: 1; grid-row: 1 / span 2; }
-        #window-cat { grid-column: 2; grid-row: 1; }
+        #window-spirit { grid-column: 2; grid-row: 1; }
         #window-sysmon { grid-column: 2; grid-row: 2; }
 
         /* --- TERMINAL --- */
-        .user { color: var(--blue-cyan); font-weight: bold; text-shadow: 0 0 5px var(--blue-cyan); }
-        .host { color: var(--blue-light); font-weight: bold; }
+        .user { color: var(--green-neon); font-weight: bold; text-shadow: 0 0 5px var(--green-neon); }
+        .host { color: var(--green-light); font-weight: bold; }
         .colon, .hash { color: #fff; }
-        .dir { color: var(--blue-dark); font-weight: bold; margin-right: 5px;}
+        .dir { color: var(--green-dark); font-weight: bold; margin-right: 5px;}
         
         .output { 
-            color: #e0f2fe; 
+            color: #dcfce7; 
             margin-top: 5px; 
             margin-bottom: 15px; 
             padding-left: 10px; 
-            border-left: 2px solid var(--blue-dark); 
+            border-left: 2px solid var(--green-dark); 
         }
         
         .output a { 
-            color: var(--blue-cyan); 
+            color: var(--green-neon); 
             text-decoration: none; 
             font-weight: bold; 
-            text-shadow: 0 0 5px rgba(34, 211, 238, 0.5);
+            text-shadow: 0 0 5px rgba(74, 222, 128, 0.5);
         }
         .output a:hover { text-decoration: underline; color: #fff; }
         
         .cursor {
             display: inline-block; width: 10px; height: 1.2em;
-            background-color: var(--blue-cyan); vertical-align: middle;
+            background-color: var(--green-neon); vertical-align: middle;
             animation: blink 1s step-end infinite;
-            box-shadow: 0 0 8px var(--blue-cyan);
+            box-shadow: 0 0 8px var(--green-neon);
         }
         @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
         .line { display: flex; flex-wrap: wrap; margin-bottom: 5px; }
 
-        /* --- WIDGET DO GATO --- */
-        #cat-wrapper {
+        /* --- WIDGET DO SPIRIT --- */
+        #spirit-wrapper {
+            padding: 0;
             display: flex;
             justify-content: center;
             align-items: center;
             height: 100%;
+            background-color: #020b05;
+            overflow: hidden;
         }
-        pre#cat-container {
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 26px;
-            line-height: 1.2;
-            color: var(--blue-cyan);
-            text-shadow: 0 0 10px rgba(34, 211, 238, 0.8);
-            margin: 0;
-        }
-        .eyes { animation: cat-blink 4s infinite; display: inline-block; }
-        @keyframes cat-blink {
-            0%, 90%, 100% { transform: scaleY(1); }
-            95% { transform: scaleY(0.1); }
+        #spirit-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
         }
 
         /* --- SYSTEM MONITOR --- */
         .sys-module { margin-bottom: 25px; }
         .sys-label { 
             display: flex; justify-content: space-between; 
-            margin-bottom: 8px; color: var(--blue-light); 
+            margin-bottom: 8px; color: var(--green-light); 
             font-weight: bold; letter-spacing: 1px;
         }
         .bar-bg { 
             background: rgba(0,0,0,0.5); height: 14px; 
-            border-radius: 7px; overflow: hidden; border: 1px solid var(--blue-dark);
+            border-radius: 7px; overflow: hidden; border: 1px solid var(--green-dark);
         }
         .bar-fill { 
             height: 100%; width: 0%; 
             transition: width 0.5s ease-out; 
-            background: linear-gradient(90deg, var(--blue-dark), var(--blue-cyan));
-            box-shadow: 0 0 10px var(--blue-cyan);
+            background: linear-gradient(90deg, var(--green-dark), var(--green-neon));
+            box-shadow: 0 0 10px var(--green-neon);
         }
         
         #clock {
@@ -186,7 +182,7 @@
             text-align: center;
             margin-top: 15px;
             color: #fff;
-            text-shadow: 0 0 15px var(--blue-cyan);
+            text-shadow: 0 0 15px var(--green-neon);
             font-weight: bold;
             letter-spacing: 2px;
         }
@@ -201,7 +197,7 @@
             }
             body { overflow-y: auto; }
             #window-terminal { grid-column: 1; grid-row: 1; min-height: 50vh; }
-            #window-cat { grid-column: 1; grid-row: 2; }
+            #window-spirit { grid-column: 1; grid-row: 2; }
             #window-sysmon { grid-column: 1; grid-row: 3; }
         }
     </style>
@@ -225,22 +221,18 @@
             </div>
         </div>
 
-        <!-- JANELA 2: Feline Monitor -->
-        <div class="window" id="window-cat">
+        <!-- JANELA 2: Spirit Monitor -->
+        <div class="window" id="window-spirit">
             <div class="title-bar">
                 <div class="window-controls">
                     <div class="dot close"></div>
                     <div class="dot min"></div>
                     <div class="dot max"></div>
                 </div>
-                <span>kittycat_monitor.sh</span>
+                <span>spirit_hud.sh</span>
             </div>
-            <div class="window-content" id="cat-wrapper">
-<pre id="cat-container">
- /\_/\  
-( <span class="eyes">o.o</span> ) 
- > ^ <
-</pre>
+            <div class="window-content" id="spirit-wrapper">
+                <img src="img/spiritinho.gif" alt="Spirit Fanfics e Histórias" id="spirit-img">
             </div>
         </div>
 
@@ -273,13 +265,13 @@
         // --- LÓGICA DO TERMINAL ---
         const terminalData = [
             { type: 'command', text: 'whoami' },
-            { type: 'output', text: 'Lana Beatriz' },
+            { type: 'output', text: 'Lana Beatriz Thomé' },
             { type: 'command', text: 'cat about_me.txt' },
-            { type: 'output', text: 'Estudante de Análise e Desenvolvimento de Sistemas na Fatec São José do Rio Preto' },
+            { type: 'output', text: 'Estudante do terceiro período de Análise e Desenvolvimento de Sistemas na FATEC São José do Rio Preto' },
             { type: 'command', text: 'cat work.txt' },
             { type: 'output', text: 'Cofundadora do Spirit Fanfics e Histórias' },
             { type: 'command', text: 'cat interesses.txt' },
-            { type: 'output', text: 'Cyber-segurança, infraestrutura e sistemas operacionais' },
+            { type: 'output', text: 'Cyber-segurança, infraestrutura, sistemas operacionais e sistemas embarcados IoT (IC)' },
             { type: 'command', text: 'ls -l contacts/' },
             { type: 'output', text: 'total 3\nlrwxrwxrwx 1 root root 30 Oct 24 03:37 email -> <a href="mailto:lana dot beatriz at gmail dot com">lana dot beatriz at gmail dot com</a>\nlrwxrwxrwx 1 root root 40 Oct 24 03:37 github -> <a href="https://github.com/lanabeatrizt" target="_blank">github.com/lanabeatrizt</a>\nlrwxrwxrwx 1 root root 42 Oct 24 03:37 linkedin -> <a href="https://www.linkedin.com/in/lana-beatriz-thom%C3%A9-4139a4355/" target="_blank">linkedin.com/in/lana-beatriz-thomé</a>\nlrwxrwxrwx 1 root root 45 Oct 24 03:37 spiritfanfics -> <a href="https://www.spiritfanfiction.com/" target="_blank">spiritfanfiction.com</a>' },
             { type: 'command', text: '' } // Aguardando
